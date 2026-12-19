@@ -1,0 +1,45 @@
+plugins {
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    // Fabric Loader 0.15+ ships MixinExtras, which provides @WrapOperation / @Local.
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // No compile-time dependency on Vivecraft or Entity Model Features:
+    // the mixin targets Vivecraft by class name and EMF is reached by reflection,
+    // so this builds without either jar and won't break on minor updates of them.
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 17
+    it.options.encoding = "UTF-8"
+}
+
+loom {
+    mixin {
+        defaultRefmapName = "vivecraft_expressions.refmap.json"
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.vcexpr.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "vivecraft_expressions.refmap.json",
+  "client": [
+    "VRPlayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

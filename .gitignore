@@ -1,0 +1,14 @@
+.gradle/
+build/
+.jdk/
+.jdk-tmp/
+jdk21.zip
+build-log.txt
+run/
+.idea/
+*.iml
+out/
+publish.bat
+publish-log.txt
+.gradle-dist/
+gradle.zip

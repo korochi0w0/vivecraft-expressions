@@ -1,0 +1,50 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivecraft-expressions
+          path: build/libs/*.jar
+      - name: Read mod version
+        id: ver
+        run: echo "version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Vivecraft x Just Expressions ${{ steps.ver.outputs.version }}
+          body: |
+            **For Minecraft 1.20.1 (Fabric). Client-side only.**
+
+            Makes Just Expressions (and any Entity Model Features player model) animate on Vivecraft VR players.
+
+            **Downloads**
+            - `vivecraft-expressions-${{ steps.ver.outputs.version }}.jar`: the mod. Put it in your `mods` folder.
+            - `vivecraft-expressions-${{ steps.ver.outputs.version }}-sources.jar`: the full source code of the mod.
+            - *Source code (zip / tar.gz)*: the whole project, ready to build.
+
+            **Requires:** [Vivecraft](https://modrinth.com/mod/vivecraft), [Entity Model Features](https://modrinth.com/mod/entity-model-features), [Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures), and the [Just Expressions](https://modrinth.com/resourcepack/just-expressions) resource pack.
+
+            **Credits:** Vivecraft by jrbudda, Techjar, fayer3, Ferri_Arnus, IMS, minecraft player and contributors. Just Expressions by IthanMendoza, based on Fresh Animations by FreshLX. EMF and ETF by Traben. See the README for full credits.
+          files: |
+            build/libs/*.jar
+          fail_on_unmatched_files: false

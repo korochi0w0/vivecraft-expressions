@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "vivecraft_expressions",
+  "version": "${version}",
+  "name": "Vivecraft x Just Expressions",
+  "description": "Makes Entity Model Features custom player models (like the Just Expressions eye animations) show on Vivecraft VR players.",
+  "authors": [
+    "korochi0w0"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.vcexpr.VivecraftExpressions"
+    ]
+  },
+  "mixins": [
+    "vivecraft_expressions.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.20.1",
+    "fabricloader": ">=0.15.0",
+    "vivecraft": "*",
+    "entity_model_features": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/korochi0w0/vivecraft-expressions",
+    "issues": "https://github.com/korochi0w0/vivecraft-expressions/issues"
+  }
+}
